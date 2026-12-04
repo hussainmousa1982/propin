@@ -1,7 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#1B1340"/>
-  <rect x="12" y="12" width="19" height="19" rx="6" fill="#9B86FF"/>
-  <rect x="33" y="12" width="19" height="19" rx="6" fill="#7C5CFF"/>
-  <rect x="12" y="33" width="19" height="19" rx="6" fill="#7C5CFF"/>
-  <rect x="33" y="33" width="19" height="19" rx="6" fill="#18C7A6"/>
+  <!-- Monogram: a rounded "b" with the mint full stop -->
+  <rect width="64" height="64" rx="16" fill="#140F3C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 14V50"/>
+    <circle cx="32" cy="37" r="13"/>
+  </g>
+  <circle cx="47" cy="15" r="5" fill="#3BE3B0"/>
 </svg>

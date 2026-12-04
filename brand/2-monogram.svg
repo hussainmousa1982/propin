@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 64" role="img" aria-label="Brix, concept 2: Monogram">
+  <title>Brix, concept 2: Monogram with wordmark</title>
+  <rect width="64" height="64" rx="16" fill="#140F3C"/>
+  <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M19 14V50"/>
+    <circle cx="32" cy="37" r="13"/>
+  </g>
+  <circle cx="47" cy="15" r="5" fill="#3BE3B0"/>
+  <g transform="translate(85.6 -7.8) scale(0.8)">
+    <g fill="none" stroke="#140F3C" stroke-width="14" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M0 18V80"/>
+      <circle cx="22" cy="60" r="20"/>
+      <path d="M64 80V46Q64 40 86 40"/>
+      <path d="M108 40V80"/>
+      <path d="M130 40L156 80M156 40L130 80"/>
+    </g>
+    <circle cx="108" cy="22" r="8" fill="#140F3C"/>
+    <circle cx="178" cy="79" r="8" fill="#3BE3B0"/>
+  </g>
+</svg>
