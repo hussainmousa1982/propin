@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -31,7 +31,7 @@
   </defs>
 </svg>
 
-<a class="skip" href="#main" style="position:absolute;left:-999px">Skip to content</a>
+<a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -43,48 +43,139 @@
     </a>
     <nav class="nav" aria-label="Main">
       <a href="#projects">Projects</a>
-      <a href="#process">Process</a>
-      <a href="#borrowers">Rates for borrowers</a>
+      <a href="#process">How it works</a>
+      <a href="#borrowers">Borrowers</a>
       <a href="#ratings">Ratings</a>
       <a href="#faq">FAQ</a>
     </nav>
     <div class="header-actions">
-      <a class="btn small" href="#alerts">Get broadcasts</a>
-      <button class="icon-btn menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
+      <a class="btn outline small" href="#alerts">Get broadcasts</a>
+      <a class="btn light small" href="#projects">Browse projects</a>
+      <button class="menu-btn" id="menu-btn" type="button" aria-expanded="false" aria-label="Open menu">☰</button>
     </div>
   </div>
 </header>
 
 <main id="main">
 
+<!-- Hero -->
 <section class="hero" id="top">
-  <div class="wrap hero-grid">
-    <div>
-      <p class="preview-note">Preview · sample projects and figures · no offer to invest yet</p>
-      <p class="eyebrow" style="margin-top:20px">Property lending, project by project</p>
-      <h1>Several loans are open. <span class="hl">You choose</span> where your money goes.</h1>
-      <p class="lead">Brix arranges one loan per project. Each loan is funded by a group of lenders, and a security foundation holds the first mortgage for all of them. Every project shows its rating, valuation, buffer and monthly return before you allocate.</p>
-      <div class="cta-row">
-        <a class="btn" href="#projects">Browse open projects</a>
-        <a class="btn ghost" href="#borrowers">Check the rate I want</a>
-      </div>
-      <dl class="hero-stats">
-        <div><dt>Allocated across sample projects</dt><dd id="stat-allocated">€0</dd></div>
-        <div><dt>Projects in this preview</dt><dd id="stat-projects">0</dd></div>
-        <div><dt>Loan-to-value cap</dt><dd>80%</dd></div>
-      </dl>
+  <div class="wrap hero-inner">
+    <p class="kicker">Preview · sample projects and figures · no offer to invest yet</p>
+    <h1>Several loans are open. <span class="hl">You choose.</span></h1>
+    <p class="lead">Brix arranges one loan per project, funded by a group of lenders, and you pick where your money goes. A security foundation holds the first mortgage for all of them.</p>
+    <div class="cta-row center">
+      <a class="btn light" href="#projects">Browse open projects</a>
+      <a class="btn outline" href="#borrowers">Check the rate I want</a>
+    </div>
+    <div class="secured">
+      <p class="rule-label">Secured by</p>
+      <ul class="secured-list">
+        <li>First mortgage</li>
+        <li>Security foundation</li>
+        <li>Independent valuation</li>
+        <li>Notary-held funds</li>
+        <li>80% LTV cap</li>
+      </ul>
     </div>
     <aside class="feature reveal" id="hero-card" aria-label="Featured project"></aside>
   </div>
 </section>
 
-<section class="section tinted" id="projects">
+<!-- Why Brix: alternating feature rows -->
+<section class="section dark" id="why">
+  <div class="wrap">
+    <div class="center-head reveal">
+      <h2>Property lending, in the open.</h2>
+      <p class="lead">Every project shows its rating, valuation, buffer and monthly return before you allocate.</p>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="art">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Valuation, rating and security feed into each project brochure">
+          <path d="M118 70H206V150H290 M118 150H290 M118 230H206V150" fill="none" stroke="#7D94FC" stroke-width="2" stroke-dasharray="6 7"/>
+          <rect x="62" y="46" width="56" height="48" rx="14" fill="#3D45D4"/>
+          <path d="M77 82V68L90 59L103 68V82Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="62" y="126" width="56" height="48" rx="14" fill="#3D45D4"/>
+          <path d="M80 162V154M90 162V142M100 162V148" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/>
+          <rect x="62" y="206" width="56" height="48" rx="14" fill="#3D45D4"/>
+          <path d="M90 216L102 221V230C102 238 97 243 90 246C83 243 78 238 78 230V221Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="132" y="60" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">Valuation</text>
+          <text x="132" y="140" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">Rating</text>
+          <text x="132" y="220" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">Security</text>
+          <rect x="290" y="122" width="160" height="56" rx="28" fill="#F1F3FE"/>
+          <text x="370" y="155" text-anchor="middle" font-family="Inter, sans-serif" font-size="15" font-weight="600" fill="#0E113A">Project brochure</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <p class="label">For lenders</p>
+        <h3 class="h2">See every project before you lend.</h3>
+        <p>Each loan is one project. Its rating, independent valuation, 20% buffer and monthly return are published before anyone allocates.</p>
+        <a class="link-arrow" href="#projects">Browse open projects</a>
+      </div>
+    </div>
+
+    <div class="feature-row flip reveal">
+      <div class="art">
+        <svg viewBox="0 0 480 300" role="img" aria-label="One amount split across three projects">
+          <path d="M126 150H190V70H262 M190 150H262 M190 150V230H262" fill="none" stroke="#7D94FC" stroke-width="2" stroke-dasharray="6 7"/>
+          <rect x="62" y="126" width="64" height="48" rx="14" fill="#3D45D4"/>
+          <text x="94" y="158" text-anchor="middle" font-family="Inter, sans-serif" font-size="22" font-weight="700" fill="#fff">€</text>
+          <rect x="262" y="46" width="176" height="48" rx="24" fill="#F1F3FE"/>
+          <text x="284" y="75" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E113A">Amsterdam</text>
+          <text x="420" y="75" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#3D45D4">€7,000</text>
+          <rect x="262" y="126" width="176" height="48" rx="24" fill="#F1F3FE"/>
+          <text x="284" y="155" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E113A">Rotterdam</text>
+          <text x="420" y="155" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#3D45D4">€6,500</text>
+          <rect x="262" y="206" width="176" height="48" rx="24" fill="#F1F3FE"/>
+          <text x="284" y="235" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#0E113A">Eindhoven</text>
+          <text x="420" y="235" text-anchor="end" font-family="Inter, sans-serif" font-size="14" font-weight="600" fill="#3D45D4">€6,500</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <p class="label">Spread your money</p>
+        <h3 class="h2">Split one amount across several loans.</h3>
+        <p>Tick the projects you like, enter a total, and split it equally, by return or by rating. Nothing is allocated until you confirm.</p>
+        <a class="link-arrow" href="#basket">Build a basket</a>
+      </div>
+    </div>
+
+    <div class="feature-row reveal">
+      <div class="art">
+        <svg viewBox="0 0 480 300" role="img" aria-label="Lenders, security foundation and first mortgage">
+          <path d="M118 110H212 M268 110H362" fill="none" stroke="#7D94FC" stroke-width="2" stroke-dasharray="6 7"/>
+          <rect x="62" y="82" width="56" height="56" rx="14" fill="#3D45D4"/>
+          <circle cx="90" cy="101" r="6" fill="none" stroke="#fff" stroke-width="2.5"/>
+          <path d="M78 123C79 116 84 112 90 112C96 112 101 116 102 123" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="212" y="82" width="56" height="56" rx="14" fill="#3D45D4"/>
+          <path d="M240 95L253 100V110C253 119 247 124 240 127C233 124 227 119 227 110V100Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          <rect x="362" y="82" width="56" height="56" rx="14" fill="#3D45D4"/>
+          <path d="M377 123V108L390 98L403 108V123Z" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>
+          <text x="90" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">Lenders</text>
+          <text x="240" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">Security foundation</text>
+          <text x="390" y="166" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" fill="#A4BCFD">First mortgage</text>
+          <rect x="80" y="210" width="320" height="44" rx="22" fill="#F1F3FE"/>
+          <text x="240" y="237" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="600" fill="#0E113A">Notary holds the funds until registration</text>
+        </svg>
+      </div>
+      <div class="copy">
+        <p class="label">Security</p>
+        <h3 class="h2">Every loan has a first mortgage.</h3>
+        <p>A security foundation holds the first mortgage for all lenders on a loan. A notary holds the funds and releases them once the mortgage is registered.</p>
+        <a class="link-arrow" href="#process">How a project is funded</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects, basket and allocations -->
+<section class="section mist" id="projects">
   <div class="wrap">
     <div class="section-head reveal">
       <div>
-        <p class="eyebrow">Project broadcasts</p>
-        <h2>Open projects</h2>
-        <p class="muted">Several loans are open at the same time. Read each brochure, then choose where your money goes: one project, or spread an amount across several.</p>
+        <p class="label">Open projects</p>
+        <h2>Choose where your money goes.</h2>
+        <p class="muted">Several loans are open at the same time. Open one to read its brochure, or tick several and spread one amount across them.</p>
       </div>
       <div class="controls">
         <div class="chips" id="type-chips" role="group" aria-label="Filter by property type"></div>
@@ -96,7 +187,7 @@
             <option value="room">Most room left</option>
           </select>
         </label>
-        <a class="btn ghost small" href="#basket">Basket <span id="basket-count">(0)</span></a>
+        <a class="btn small" href="#basket">Basket <span id="basket-count">(0)</span></a>
       </div>
     </div>
 
@@ -127,7 +218,7 @@
       </div>
       <div class="basket-foot">
         <p class="fine">Demo: no money moves. Allocations are kept in this browser only.</p>
-        <button class="btn" id="bk-confirm" type="button" disabled>Allocate basket</button>
+        <button class="btn blue" id="bk-confirm" type="button" disabled>Allocate basket</button>
       </div>
       <p class="err" id="bk-err" role="alert" tabindex="-1"></p>
     </div>
@@ -144,25 +235,42 @@
   </div>
 </section>
 
-<section class="section" id="process">
+<!-- Process -->
+<section class="section sky" id="process">
   <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">Process</p>
-      <h2>How every project gets funded</h2>
-      <p class="muted" style="max-width:64ch">Each project goes through the same five stages, so you can compare them. Select a stage to see who does it, how long it takes and what you can see.</p>
+    <div class="center-head reveal">
+      <p class="label">How it works</p>
+      <h2>How every project gets funded.</h2>
+      <p class="muted">Five stages, each with an owner, a target time and a record you can see. Select a stage to see the details.</p>
     </div>
-    <div class="stepper" id="stepper" role="tablist" aria-label="Process stages"></div>
-    <div class="stage-panel" id="stage-panel" role="tabpanel" aria-live="polite"></div>
+    <div class="panel-card reveal">
+      <div class="stepper" id="stepper" role="tablist" aria-label="Process stages"></div>
+      <div class="stage-panel" id="stage-panel" role="tabpanel" aria-live="polite"></div>
+    </div>
   </div>
 </section>
 
-<section class="section tinted" id="borrowers">
+<!-- Metrics -->
+<section class="section mist metrics" aria-labelledby="metrics-title">
+  <div class="wrap">
+    <h2 class="center" id="metrics-title">The numbers in this preview.</h2>
+    <div class="stats">
+      <div><b id="stat-allocated">€0</b><span>allocated across sample projects</span></div>
+      <div><b id="stat-projects">0</b><span>projects in this preview</span></div>
+      <div><b>80%</b><span>maximum loan-to-value</span></div>
+      <div><b>12×</b><span>interest payments a year</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- Borrowers: rate check -->
+<section class="section dark" id="borrowers">
   <div class="wrap two-col">
     <div class="reveal">
-      <p class="eyebrow">For borrowers</p>
-      <h2>Check the rate you want</h2>
-      <p class="muted">Enter your property, loan and term, then the rate you would like. We compare it with the indicative range for that loan-to-value and term. This is an estimate, not an offer.</p>
-      <form class="form-grid" id="rate-form" novalidate>
+      <p class="label">For borrowers</p>
+      <h2>Check the rate you want.</h2>
+      <p class="lead-sm">Enter your property, loan and term, then the rate you would like. We compare it with the indicative range for that loan-to-value and term. This is an estimate, not an offer.</p>
+      <form class="form-grid card-form" id="rate-form" novalidate>
         <label>Property value (€)
           <input id="ra-value" type="number" inputmode="numeric" min="1" step="10000" value="1500000">
         </label>
@@ -210,123 +318,153 @@
   </div>
 </section>
 
-<section class="section" id="ratings">
+<!-- Ratings -->
+<section class="section peri" id="ratings">
   <div class="wrap two-col">
     <div class="reveal">
-      <p class="eyebrow">Ratings</p>
-      <h2>Every project is rated</h2>
-      <p class="muted">Each project gets a score out of 100 from five weighted factors. The score sets the grade: A from 85, A- from 80, B+ from 75, B from 70, and B- below that. The rating and its reasons are published with every project.</p>
-      <div class="weights" id="weights"></div>
-    </div>
-    <div class="box reveal">
-      <h3 style="margin-bottom:14px">Published with every project</h3>
-      <ul class="checks">
+      <p class="label">Ratings</p>
+      <h2>Every project is rated.</h2>
+      <p class="muted">Each project gets a score out of 100 from five weighted factors. The score sets the grade, and the rating and its reasons are published with the project.</p>
+      <ul class="checks" style="margin:24px 0 28px">
         <li>The rating, its score and the factor breakdown</li>
         <li>The valuation: date, valuer, market value and forced-sale estimate</li>
         <li>Loan-to-value and the 20% buffer, in euros</li>
-        <li>The campaign deadline and how much is still open</li>
         <li>The risks we see, written out in full</li>
         <li>Monthly payments and any arrears, once the loan is running</li>
       </ul>
+      <a class="link-arrow" href="#projects">See the ratings on open projects</a>
     </div>
-  </div>
-</section>
-
-<section class="section tinted" id="alerts">
-  <div class="wrap two-col">
-    <div class="reveal">
-      <p class="eyebrow">Project broadcasts</p>
-      <h2>Hear about new projects first</h2>
-      <p class="muted">Tell us how you invest, so we only send broadcasts that suit you. Choose the property types and the lowest rating you accept. An alert is not an offer to invest.</p>
-      <ul class="checks" style="margin-top:22px">
-        <li>Only the property types and ratings you choose</li>
-        <li>Unsubscribe in one click from any broadcast</li>
-        <li>Your details are used for Brix alerts only, as set out in the privacy notice</li>
-      </ul>
-    </div>
-
-    <form class="box reveal" id="alert-form" novalidate>
-      <div class="form-grid" style="margin-top:0">
-        <fieldset>
-          <legend>How do you invest?</legend>
-          <div class="opt-row">
-            <label class="opt"><input type="radio" name="investorType" value="Private investor" checked> Private</label>
-            <label class="opt"><input type="radio" name="investorType" value="Professional investor"> Professional</label>
-            <label class="opt"><input type="radio" name="investorType" value="Institutional"> Institutional</label>
-          </div>
-        </fieldset>
-        <label>Full name
-          <input name="fullName" type="text" autocomplete="name" required>
-          <span class="err" id="err-fullName" tabindex="-1"></span>
-        </label>
-        <label>Email
-          <input name="email" type="email" autocomplete="email" required>
-          <span class="err" id="err-email" tabindex="-1"></span>
-        </label>
-        <label>Phone (optional)
-          <input name="phone" type="tel" autocomplete="tel">
-        </label>
-        <div class="two-col" style="gap:14px">
-          <label>Country
-            <select name="country">
-              <option>Netherlands</option>
-              <option>Belgium</option>
-              <option>Germany</option>
-              <option>Other EU</option>
-              <option>Outside the EU</option>
-            </select>
-          </label>
-          <label>Budget per project
-            <select name="budget">
-              <option>€1,000 to €10,000</option>
-              <option>€10,000 to €50,000</option>
-              <option>€50,000 to €100,000</option>
-              <option>€100,000 and more</option>
-            </select>
-          </label>
-        </div>
-        <fieldset>
-          <legend>Property types you want to see</legend>
-          <div class="opt-row">
-            <label class="opt"><input type="checkbox" name="types" value="Residential" checked> Residential</label>
-            <label class="opt"><input type="checkbox" name="types" value="Commercial" checked> Commercial</label>
-            <label class="opt"><input type="checkbox" name="types" value="Renovation" checked> Renovation</label>
-          </div>
-          <span class="err" id="err-types" tabindex="-1"></span>
-        </fieldset>
-        <label>Lowest rating you accept
-          <select name="minRating">
-            <option>A</option>
-            <option>A- or better</option>
-            <option selected>B+ or better</option>
-            <option>B or better</option>
-            <option>Any rating</option>
-          </select>
-        </label>
-        <label class="check-row">
-          <input name="consent" type="checkbox" required>
-          <span>I have read the privacy notice. An alert is not an offer to invest.</span>
-        </label>
-        <span class="err" id="err-consent" tabindex="-1"></span>
-        <label class="check-row">
-          <input name="marketing" type="checkbox">
-          <span>Also send me Brix platform news (optional)</span>
-        </label>
-        <div><button class="btn" type="submit">Sign up for broadcasts</button></div>
-        <p class="fine">Prototype: details are kept in this browser only until the backend is connected.</p>
+    <div class="dark-card reveal">
+      <h3>How the score is built</h3>
+      <div class="weights" id="weights"></div>
+      <div class="grade-scale">
+        <span><b>A</b> 85+</span>
+        <span><b>A-</b> 80+</span>
+        <span><b>B+</b> 75+</span>
+        <span><b>B</b> 70+</span>
+        <span><b>B-</b> below 70</span>
       </div>
-      <div id="alert-result" role="status"></div>
-    </form>
+    </div>
   </div>
 </section>
 
-<section class="section" id="faq">
+<!-- Statement -->
+<section class="section dark statement">
   <div class="wrap">
-    <div class="reveal">
-      <p class="eyebrow">Questions</p>
-      <h2>Before you invest, or apply</h2>
+    <h2 class="mega reveal">Paid monthly.</h2>
+    <p class="lead reveal">Borrowers pay interest every month. You receive your share in proportion to your allocation, and every payment is shown.</p>
+    <a class="link-arrow reveal" href="#faq">When do I receive interest?</a>
+  </div>
+</section>
+
+<!-- Project broadcasts sign-up -->
+<section class="section mist" id="alerts">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <p class="label">Project broadcasts</p>
+        <h2>Hear about new projects first.</h2>
+        <p class="muted">Tell us how you invest, so we only send broadcasts that suit you. An alert is not an offer to invest.</p>
+      </div>
     </div>
-    <div class="faq reveal" style="margin-top:28px">
+    <div class="two-col">
+      <div class="reveal">
+        <div class="info-card">
+          <h3>What you get</h3>
+          <ul class="checks">
+            <li>Only the property types and ratings you choose</li>
+            <li>The brochure, rating and valuation on the day a project opens</li>
+            <li>Unsubscribe in one click from any broadcast</li>
+            <li>Your details are used for Brix alerts only, as set out in the privacy notice</li>
+          </ul>
+        </div>
+      </div>
+
+      <form class="box reveal" id="alert-form" novalidate>
+        <div class="form-grid" style="margin-top:0">
+          <fieldset>
+            <legend>How do you invest?</legend>
+            <div class="opt-row">
+              <label class="opt"><input type="radio" name="investorType" value="Private investor" checked> Private</label>
+              <label class="opt"><input type="radio" name="investorType" value="Professional investor"> Professional</label>
+              <label class="opt"><input type="radio" name="investorType" value="Institutional"> Institutional</label>
+            </div>
+          </fieldset>
+          <label>Full name
+            <input name="fullName" type="text" autocomplete="name" required>
+            <span class="err" id="err-fullName" tabindex="-1"></span>
+          </label>
+          <label>Email
+            <input name="email" type="email" autocomplete="email" required>
+            <span class="err" id="err-email" tabindex="-1"></span>
+          </label>
+          <label>Phone (optional)
+            <input name="phone" type="tel" autocomplete="tel">
+          </label>
+          <div class="pair">
+            <label>Country
+              <select name="country">
+                <option>Netherlands</option>
+                <option>Belgium</option>
+                <option>Germany</option>
+                <option>Other EU</option>
+                <option>Outside the EU</option>
+              </select>
+            </label>
+            <label>Budget per project
+              <select name="budget">
+                <option>€1,000 to €10,000</option>
+                <option>€10,000 to €50,000</option>
+                <option>€50,000 to €100,000</option>
+                <option>€100,000 and more</option>
+              </select>
+            </label>
+          </div>
+          <fieldset>
+            <legend>Property types you want to see</legend>
+            <div class="opt-row">
+              <label class="opt"><input type="checkbox" name="types" value="Residential" checked> Residential</label>
+              <label class="opt"><input type="checkbox" name="types" value="Commercial" checked> Commercial</label>
+              <label class="opt"><input type="checkbox" name="types" value="Renovation" checked> Renovation</label>
+            </div>
+            <span class="err" id="err-types" tabindex="-1"></span>
+          </fieldset>
+          <label>Lowest rating you accept
+            <select name="minRating">
+              <option>A</option>
+              <option>A- or better</option>
+              <option selected>B+ or better</option>
+              <option>B or better</option>
+              <option>Any rating</option>
+            </select>
+          </label>
+          <label class="check-row">
+            <input name="consent" type="checkbox" required>
+            <span>I have read the privacy notice. An alert is not an offer to invest.</span>
+          </label>
+          <span class="err" id="err-consent" tabindex="-1"></span>
+          <label class="check-row">
+            <input name="marketing" type="checkbox">
+            <span>Also send me Brix platform news (optional)</span>
+          </label>
+          <div><button class="btn" type="submit">Sign up for broadcasts</button></div>
+          <p class="fine">Prototype: details are kept in this browser only until the backend is connected.</p>
+        </div>
+        <div id="alert-result" role="status"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+  <div class="wrap faq-wrap">
+    <div class="reveal">
+      <p class="label">Questions</p>
+      <h2>Before you invest, or apply.</h2>
+      <p class="muted">The rules that apply to every project, for lenders and borrowers.</p>
+    </div>
+    <div class="faq reveal">
       <details>
         <summary>Is Brix a bank or a fund?</summary>
         <p>No. Brix arranges one loan at a time, for one project. Brix does not lend from its own balance sheet and does not run a fund. Each loan is funded by its own group of lenders.</p>
@@ -371,24 +509,64 @@
   </div>
 </section>
 
+<!-- Closing call to action -->
+<section class="section dark cta-band">
+  <div class="wrap">
+    <div class="cta-card reveal">
+      <div>
+        <h2>Ready to lend?</h2>
+        <p>Browse the open projects, or sign up for broadcasts and hear about new ones first.</p>
+        <div class="cta-row">
+          <a class="btn blue" href="#projects">Browse projects</a>
+          <a class="btn text" href="#alerts">Get broadcasts</a>
+        </div>
+      </div>
+      <div class="cta-links">
+        <a class="mini-card" href="#projects">
+          <b>For lenders</b>
+          <span>Allocate to one project, or spread an amount across several.</span>
+          <em class="link-arrow">Browse open projects</em>
+        </a>
+        <a class="mini-card" href="#borrowers">
+          <b>For borrowers</b>
+          <span>Check the rate you want against our range.</span>
+          <em class="link-arrow">Check my rate</em>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="site-footer">
   <div class="wrap foot-grid">
-    <div>
+    <div class="foot-brand">
       <svg class="logo" viewBox="0 0 252 60" role="img" aria-label="Brix">
         <use href="#brix-mark"/>
         <use href="#brix-wordmark" x="84"/>
       </svg>
-      <p style="margin-top:14px">Lending involves risk, and your capital is at risk. This page is a preview with sample projects and figures. It is not an offer or a solicitation to invest.</p>
+      <p>Lending involves risk, and your capital is at risk. This page is a preview with sample projects and figures. It is not an offer or a solicitation to invest.</p>
     </div>
-    <nav aria-label="Footer">
-      <a href="#projects">Projects</a>
-      <a href="#process">Process</a>
-      <a href="#borrowers">Rates</a>
+    <nav class="foot-col" aria-label="Lenders">
+      <h4>Lenders</h4>
+      <a href="#projects">Open projects</a>
+      <a href="#basket">Basket</a>
       <a href="#alerts">Broadcasts</a>
+    </nav>
+    <nav class="foot-col" aria-label="Borrowers">
+      <h4>Borrowers</h4>
+      <a href="#borrowers">Rate check</a>
+      <a href="#process">Process</a>
+    </nav>
+    <nav class="foot-col" aria-label="Platform">
+      <h4>Platform</h4>
+      <a href="#ratings">Ratings</a>
       <a href="#faq">FAQ</a>
     </nav>
+  </div>
+  <div class="wrap foot-bottom">
+    <span>© 2026 Brix. Preview with sample data.</span>
   </div>
 </footer>
 

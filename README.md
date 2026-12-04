@@ -4,6 +4,8 @@ Website for Brix, a property lending platform. Each project is one loan, funded 
 
 **Status: preview.** All projects, rates and figures are sample data. No investment is open. Licensing and legal approvals come before any real offer.
 
+**Design:** the layout, palette and visual style follow two.inc (navy sections with blue glows, centred headlines, light-blue bands, pill buttons, white cards). The code, copy, diagrams and logo are Brix's own. No two.inc images, logos or text are used.
+
 ## What is in the site
 
 - **Open projects:** rating, LTV, return and funding progress for each project. Each one opens a brochure with collateral, timeline, rating factors and risks.
