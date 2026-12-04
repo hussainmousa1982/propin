@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brix · Property lending, project by project</title>
+<meta name="description" content="Brix arranges one property loan at a time, funded by a group of lenders with first-mortgage security. See every project, its rating and the process before you invest.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<style>
+  :root {
+    --purple-900: #1B1340;
+    --purple-600: #5B2EE0;
+    --purple-500: #7C5CFF;
+    --purple-50:  #F4F1FF;
+    --teal: #18C7A6;
+    --ink: #1B1340;
+    --muted: #5C5874;
+    --line: #E6E3F2;
+    --bg: #FFFFFF;
+    --card: #FFFFFF;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ink: #F3F1FF; --muted: #A9A4C4; --line: #2E2952;
+      --bg: #120E2A; --card: #1B1640; --purple-50: #1E1846;
+    }
+  }
+  :root[data-theme="dark"] {
+    --ink: #F3F1FF; --muted: #A9A4C4; --line: #2E2952;
+    --bg: #120E2A; --card: #1B1640; --purple-50: #1E1846;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Helvetica Neue", Arial, system-ui, sans-serif; line-height: 1.5; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+  header { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  header img { height: 36px; }
+  nav a { margin-left: 22px; text-decoration: none; color: var(--muted); font-size: 15px; }
+  nav a:hover { color: var(--ink); }
+  .btn { display: inline-block; padding: 13px 22px; border-radius: 999px; background: var(--purple-600); color: #fff; text-decoration: none; font-weight: 600; border: 0; cursor: pointer; font-size: 16px; }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .hero { padding: 56px 0 40px; display: grid; gap: 32px; grid-template-columns: 1.1fr 0.9fr; align-items: center; }
+  .eyebrow { color: var(--purple-600); font-weight: 700; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; }
+  h1 { font-size: clamp(36px, 5vw, 56px); line-height: 1.05; margin: 12px 0 16px; letter-spacing: -1.2px; }
+  .lead { font-size: 19px; color: var(--muted); max-width: 540px; }
+  .cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+  .panel { background: var(--purple-50); border-radius: 24px; padding: 24px; }
+  .stat-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .stat-row:last-child { border-bottom: 0; }
+  .stat-row b { font-size: 16px; }
+  section { padding: 56px 0; }
+  h2 { font-size: 30px; letter-spacing: -.5px; margin: 0 0 10px; }
+  .sub { color: var(--muted); margin: 0 0 28px; max-width: 620px; }
+  .steps { display: grid; gap: 16px; grid-template-columns: repeat(4, 1fr); counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 22px; }
+  .step::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 10px; background: var(--purple-600); color: #fff; font-weight: 700; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 17px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .projects { display: grid; gap: 18px; grid-template-columns: repeat(3, 1fr); }
+  .project { background: var(--card); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; }
+  .project .img { height: 130px; background: linear-gradient(135deg, var(--purple-500), var(--purple-900)); display: flex; align-items: flex-end; padding: 14px; color: #fff; font-size: 13px; }
+  .project .body { padding: 18px; }
+  .project h3 { margin: 0 0 4px; font-size: 18px; }
+  .meta { color: var(--muted); font-size: 14px; margin-bottom: 14px; }
+  .kv { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0 0 16px; }
+  .kv div span { display: block; color: var(--muted); font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .kv div b { font-size: 16px; }
+  .rating { display: inline-block; padding: 4px 10px; border-radius: 999px; background: #DDF8F1; color: #04775F; font-weight: 700; font-size: 13px; }
+  .funded { height: 8px; border-radius: 999px; background: var(--line); overflow: hidden; margin: 6px 0 4px; }
+  .funded i { display: block; height: 100%; background: var(--teal); }
+  .small { font-size: 13px; color: var(--muted); }
+  .calc { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+  .field { margin-bottom: 18px; }
+  .field label { display: block; font-weight: 600; margin-bottom: 6px; }
+  .field input[type=range] { width: 100%; accent-color: var(--purple-600); }
+  .field output { font-size: 22px; font-weight: 700; }
+  .result { background: var(--purple-900); color: #fff; border-radius: 24px; padding: 28px; }
+  .result .big { font-size: 44px; font-weight: 800; letter-spacing: -1px; color: #fff; }
+  .result p { color: #CFC8F0; }
+  .ltv { display: flex; height: 14px; border-radius: 999px; overflow: hidden; margin: 14px 0 8px; }
+  .ltv .a { background: var(--purple-500); width: 80%; }
+  .ltv .b { background: var(--teal); width: 20%; }
+  .legend { display: flex; justify-content: space-between; font-size: 13px; color: #CFC8F0; }
+  .disclaimer { font-size: 13px; color: var(--muted); margin-top: 18px; }
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .box { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 26px; }
+  .box ul { padding-left: 18px; margin: 10px 0 0; color: var(--muted); }
+  .box li { margin-bottom: 8px; }
+  footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 860px) {
+    .hero, .calc, .two { grid-template-columns: 1fr; }
+    .steps { grid-template-columns: 1fr 1fr; }
+    .projects { grid-template-columns: 1fr; }
+    nav a:not(.btn) { display: none; }
+  }
+  @media (max-width: 520px) {
+    .steps { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.svg" alt="Brix">
+    <nav>
+      <a href="#projects">Projects</a>
+      <a href="#process">Process</a>
+      <a href="#calculator">Returns</a>
+      <a href="#borrowers">Borrowers</a>
+      <a class="btn" href="#projects">Browse projects</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Property lending, project by project</div>
+      <h1>Every loan, open and explained before you invest.</h1>
+      <p class="lead">Brix arranges one property loan at a time. A group of lenders funds each project, and a security foundation holds the first mortgage for all of them. You see the rating, the collateral and the monthly return before you commit.</p>
+      <div class="cta">
+        <a class="btn" href="#projects">See open projects</a>
+        <a class="btn ghost" href="#process">How it works</a>
+      </div>
+    </div>
+    <div class="panel" aria-label="Example project summary">
+      <div class="small" style="margin-bottom:10px">Example project · illustrative</div>
+      <div class="stat-row"><span>Rating</span><b><span class="rating">B+</span></b></div>
+      <div class="stat-row"><span>Loan amount</span><b>€1,200,000</b></div>
+      <div class="stat-row"><span>Loan-to-value</span><b>80% max</b></div>
+      <div class="stat-row"><span>Term</span><b>18 months</b></div>
+      <div class="stat-row"><span>Interest to lenders</span><b>8.0% p.a.</b></div>
+      <div class="stat-row"><span>Monthly interest paid</span><b>Monthly</b></div>
+    </div>
+  </div>
+</div>
+
+<section id="process" style="background: var(--purple-50)">
+  <div class="wrap">
+    <h2>How a project works</h2>
+    <p class="sub">Four steps, all published. Nothing is funded until the project is approved and the mortgage is registered.</p>
+    <div class="steps">
+      <div class="step"><h3>Borrower applies</h3><p>We check the borrower, the source of repayment and the property valuation.</p></div>
+      <div class="step"><h3>We rate the project</h3><p>Each project gets a published rating and an information brochure with the risks.</p></div>
+      <div class="step"><h3>Lenders allocate</h3><p>Lenders see the return and the time left to fund, then choose an amount to invest.</p></div>
+      <div class="step"><h3>Mortgage and payments</h3><p>The security foundation holds the first mortgage for all lenders. Interest is paid monthly.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Open projects</h2>
+    <p class="sub">Example listings below show the layout. Each project shows its rating, collateral, return and how much is still open to allocate.</p>
+    <div class="projects">
+      <article class="project">
+        <div class="img">Amsterdam · residential, 4 units</div>
+        <div class="body">
+          <h3>Herengracht refurbishment</h3>
+          <div class="meta">Amsterdam · 18 months</div>
+          <div class="kv">
+            <div><span>Rating</span><b><span class="rating">B+</span></b></div>
+            <div><span>Return to lenders</span><b>8.0% p.a.</b></div>
+            <div><span>Loan</span><b>€1,200,000</b></div>
+            <div><span>LTV</span><b>80%</b></div>
+          </div>
+          <div class="small">Funded 62% · €744,000 of €1,200,000</div>
+          <div class="funded"><i style="width:62%"></i></div>
+          <div class="small" style="margin-top:12px">Open for allocation · minimum €1,000</div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="img">Rotterdam · commercial, office</div>
+        <div class="body">
+          <h3>Maas office conversion</h3>
+          <div class="meta">Rotterdam · 12 months</div>
+          <div class="kv">
+            <div><span>Rating</span><b><span class="rating">A-</span></b></div>
+            <div><span>Return to lenders</span><b>7.2% p.a.</b></div>
+            <div><span>Loan</span><b>€850,000</b></div>
+            <div><span>LTV</span><b>75%</b></div>
+          </div>
+          <div class="small">Funded 35% · €297,500 of €850,000</div>
+          <div class="funded"><i style="width:35%"></i></div>
+          <div class="small" style="margin-top:12px">Open for allocation · minimum €1,000</div>
+        </div>
+      </article>
+      <article class="project">
+        <div class="img">Utrecht · new build, 6 units</div>
+        <div class="body">
+          <h3>Oudegracht new build</h3>
+          <div class="meta">Utrecht · 24 months</div>
+          <div class="kv">
+            <div><span>Rating</span><b><span class="rating">B</span></b></div>
+            <div><span>Return to lenders</span><b>8.8% p.a.</b></div>
+            <div><span>Loan</span><b>€2,000,000</b></div>
+            <div><span>LTV</span><b>80%</b></div>
+          </div>
+          <div class="small">Funded 100% · fully allocated</div>
+          <div class="funded"><i style="width:100%"></i></div>
+          <div class="small" style="margin-top:12px">Closed · repaying monthly</div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="calculator" style="background: var(--purple-50)">
+  <div class="wrap">
+    <h2>What you could earn</h2>
+    <p class="sub">Move the sliders. Figures are illustrative and before any losses. The return is interest on your share, paid monthly.</p>
+    <div class="calc">
+      <div class="box">
+        <div class="field">
+          <label for="amt">Amount to invest</label>
+          <input id="amt" type="range" min="1000" max="100000" step="1000" value="10000" oninput="update()">
+          <output id="amtOut"></output>
+        </div>
+        <div class="field">
+          <label for="rate">Interest rate (p.a.)</label>
+          <input id="rate" type="range" min="6" max="10" step="0.1" value="8" oninput="update()">
+          <output id="rateOut"></output>
+        </div>
+        <div class="field">
+          <label for="term">Term (months)</label>
+          <input id="term" type="range" min="6" max="36" step="1" value="18" oninput="update()">
+          <output id="termOut"></output>
+        </div>
+      </div>
+      <div class="result">
+        <p style="margin:0">Monthly interest, illustrative</p>
+        <div class="big" id="monthly"></div>
+        <p id="total" style="margin:6px 0 0"></p>
+        <div class="ltv" aria-hidden="true"><div class="a"></div><div class="b"></div></div>
+        <div class="legend"><span>80% loan, secured on the property</span><span>20% buffer below the loan</span></div>
+        <p class="disclaimer" style="color:#CFC8F0">Your investment is not guaranteed. A borrower can default, and the property may sell for less than expected. Read the project brochure before you allocate.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="borrowers">
+  <div class="wrap">
+    <h2>For borrowers and lenders</h2>
+    <p class="sub">The same rules apply to everyone. Each project is published with its terms, its security and its risks.</p>
+    <div class="two">
+      <div class="box">
+        <h3 style="margin-top:0">Lenders</h3>
+        <ul>
+          <li>See each project's rating, collateral and return before you invest.</li>
+          <li>Choose your share of a loan. Your share is tied to that project only.</li>
+          <li>Interest is paid monthly. You can see every payment.</li>
+          <li>The first mortgage is held by a security foundation for all lenders.</li>
+        </ul>
+      </div>
+      <div class="box">
+        <h3 style="margin-top:0">Borrowers</h3>
+        <ul>
+          <li>Apply for one project at a time, with a clear valuation and terms.</li>
+          <li>Loans are secured on the property, with a maximum loan-to-value of 80%.</li>
+          <li>Each step of the process is shown, from application to repayment.</li>
+          <li>You know the rating and the costs before you sign.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© Brix. Lending involves risk. Capital at risk.</span>
+    <span>Draft site · contact details to be added</span>
+  </div>
+</footer>
+
+<script>
+  const fmt = n => n.toLocaleString('en-NL', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  function update() {
+    const amt = +document.getElementById('amt').value;
+    const rate = +document.getElementById('rate').value;
+    const term = +document.getElementById('term').value;
+    const monthly = amt * rate / 100 / 12;
+    document.getElementById('amtOut').textContent = fmt(amt);
+    document.getElementById('rateOut').textContent = rate.toFixed(1) + '%';
+    document.getElementById('termOut').textContent = term + ' months';
+    document.getElementById('monthly').textContent = fmt(monthly);
+    document.getElementById('total').textContent = 'Total interest over ' + term + ' months: ' + fmt(monthly * term);
+  }
+  update();
+</script>
+</body>
+</html>
