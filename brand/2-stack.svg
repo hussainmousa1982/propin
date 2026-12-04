@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 222 64" role="img" aria-label="Brix, concept 2: Stack">
+  <title>Brix, concept 2: Stack</title>
+  <rect x="0" y="36" width="18" height="28" rx="5" fill="#7C5CFF"/>
+  <rect x="23" y="20" width="18" height="44" rx="5" fill="#5B2EE0"/>
+  <rect x="46" y="4" width="18" height="60" rx="5" fill="#18C7A6"/>
+  <g transform="translate(82 -9.5) scale(0.85)" fill="none" stroke="#1B1340" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M0 18V80"/>
+    <circle cx="22" cy="60" r="20"/>
+    <path d="M62 80V46Q62 40 84 40"/>
+    <path d="M104 40V80"/>
+    <path d="M124 40L150 80M150 40L124 80"/>
+    <circle cx="104" cy="23" r="7" fill="#1B1340" stroke="none"/>
+  </g>
+</svg>

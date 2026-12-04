@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brix logo concepts</title>
+<style>
+  :root { --ink: #1B1340; --muted: #5C5874; --line: #E6E3F2; --bg: #F6F4FF; --card: #FFFFFF; --teal: #047A63; --teal-soft: #DDF8F1; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font-family: Inter, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; padding: 48px 16px; }
+  main { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 34px; margin: 0 0 10px; letter-spacing: -0.02em; }
+  h2 { font-size: 22px; margin: 14px 0 8px; }
+  p { color: var(--muted); margin: 0; line-height: 1.55; }
+  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); margin-top: 32px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 24px; padding: 24px; }
+  .tile { display: grid; place-items: center; height: 170px; border-radius: 18px; background: #fff; border: 1px solid var(--line); margin: 16px 0; }
+  .tile img { width: 86%; height: auto; }
+  .tag { display: inline-block; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; background: var(--teal-soft); color: var(--teal); }
+  .note { margin-top: 28px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Brix logo concepts</h1>
+  <p>All three use the same wordmark: a custom geometric "brix" drawn as strokes, so it looks the same in any browser and needs no font. The concepts differ in the symbol.</p>
+  <div class="grid">
+    <section class="card">
+      <span class="tag">Recommended</span>
+      <h2>1 · Shared</h2>
+      <p>One loan split into four shares. Three purple tiles are the lenders; the teal tile is the return. It matches the idea that one project is funded by a group.</p>
+      <div class="tile"><img src="1-shared.svg" alt="Brix logo, concept 1: Shared"></div>
+    </section>
+    <section class="card">
+      <h2>2 · Stack</h2>
+      <p>Three bricks rising to the right, ending in teal. It reads as growth and steady monthly returns.</p>
+      <div class="tile"><img src="2-stack.svg" alt="Brix logo, concept 2: Stack"></div>
+    </section>
+    <section class="card">
+      <h2>3 · Arch</h2>
+      <p>A row of bricks forming an arch, with a teal keystone. It reads as property and a secured first mortgage.</p>
+      <div class="tile"><img src="3-arch.svg" alt="Brix logo, concept 3: Arch"></div>
+    </section>
+  </div>
+  <p class="note">Concept 1 is used in the site header and saved as <code>logo.svg</code>. The favicon is the Shared mark on dark ink.</p>
+</main>
+</body>
+</html>
