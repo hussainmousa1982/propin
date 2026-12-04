@@ -63,6 +63,7 @@
     }, 0);
   }
   function grade(s) { return s >= 85 ? 'A' : s >= 80 ? 'A-' : s >= 75 ? 'B+' : s >= 70 ? 'B' : 'B-'; }
+  function gradeClass(g) { return g === 'A' || g === 'A-' ? 'g-top' : g === 'B+' ? 'g-mid' : 'g-low'; }
   function daysUntil(iso) { return Math.round((new Date(iso + 'T00:00:00') - asOf) / DAY); }
   function status(p) {
     if (funded(p) >= p.loan) return { key: 'full', label: 'Fully allocated' };
@@ -210,7 +211,7 @@
       '<div class="card-body">' +
         '<div class="card-head"><div><h3>' + esc(p.name) + '</h3>' +
           '<p class="muted small">' + esc(p.city) + ' · ' + p.termMonths + ' months</p></div>' +
-          '<span class="grade" title="Project rating">' + grade(score(p)) + '</span></div>' +
+          '<span class="grade ' + gradeClass(grade(score(p))) + '" title="Project rating">' + grade(score(p)) + '</span></div>' +
         '<div class="kpis">' + kpi('Return p.a.', p.rate.toFixed(1) + '%') + kpi('LTV', Math.round(ltv(p) * 100) + '%') +
           kpi('Loan', short(p.loan)) + '</div>' +
         '<div class="bar" role="progressbar" aria-label="' + esc(p.name) + ' allocated" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + pctFunded + '"><i style="width:' + pctFunded + '%"></i></div>' +
@@ -259,7 +260,7 @@
   function renderFeatured() {
     var p = featured(), pctF = Math.round(funded(p) / p.loan * 100);
     $('#hero-card').innerHTML =
-      '<div class="hc-top"><span class="label">Featured · sample project</span><span class="grade">' + grade(score(p)) + '</span></div>' +
+      '<div class="hc-top"><span class="label">Featured · sample project</span><span class="grade ' + gradeClass(grade(score(p))) + '">' + grade(score(p)) + '</span></div>' +
       '<h3>' + esc(p.name) + '</h3>' +
       '<p class="muted small">' + esc(p.city) + ' · ' + esc(p.type) + ' · ' + p.termMonths + ' months</p>' +
       '<div class="kpi-grid three">' + kpi('Return p.a.', p.rate.toFixed(1) + '%') + kpi('LTV', Math.round(ltv(p) * 100) + '%') +
@@ -637,6 +638,7 @@
   // ---------- theme, menu, toast, motion
   function bindTheme() {
     var btn = $('#theme-btn');
+    if (!btn) return;
     var saved = store.get('brix.theme', null);
     if (saved) document.documentElement.setAttribute('data-theme', saved);
 

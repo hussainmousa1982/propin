@@ -21,7 +21,7 @@ Website for Brix, a property lending platform. Each project is one loan, funded 
 - `styles.css`: styles, light and dark
 - `data.js`: sample projects, rating weights, rate model and process stages. Edit this file to change content.
 - `app.js`: behaviour (basket, allocation, rate tool, alerts)
-- `logo.svg`: the wordmark (concept 1, Dot): lowercase "brix" with a mint full stop
+- `logo.svg`: the logo (concept 1, Stack): an uppercase wordmark with three bricks, in navy and yellow
 - `favicon.svg`: the monogram, used as the browser icon
 - `brand/`: logo concepts and a concept sheet (`brand/concepts.html`). Earlier concepts are in `brand/previous/`.
 

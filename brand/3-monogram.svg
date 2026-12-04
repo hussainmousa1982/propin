@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 252 64" role="img" aria-label="Brix, concept 3: Monogram">
+  <title>Brix, concept 3: Monogram with wordmark</title>
+  <rect width="64" height="64" rx="16" fill="#091030"/>
+  <path fill="#FBCE49" fill-rule="evenodd" transform="translate(19.7 14) scale(0.6)" d="M0 0H26Q40 0 40 13V22Q40 30 33 31Q41 32 41 40V47Q41 60 27 60H0Z M12 12H27V24H12Z M12 36H28V48H12Z"/>
+  <g transform="translate(84 2)" fill="#0E113A">
+    <path fill-rule="evenodd" d="M0 0H26Q40 0 40 13V22Q40 30 33 31Q41 32 41 40V47Q41 60 27 60H0Z M12 12H27V24H12Z M12 36H28V48H12Z"/>
+    <path fill-rule="evenodd" transform="translate(52 0)" d="M0 0H27Q40 0 40 13V25Q40 35 31 37L41 60H26L17 38H12V60H0Z M12 12H27V25H12Z"/>
+    <path transform="translate(104 0)" d="M0 0H12V60H0Z"/>
+    <path transform="translate(128 0)" d="M0 0H13L40 60H27Z M27 0H40L13 60H0Z"/>
+  </g>
+</svg>

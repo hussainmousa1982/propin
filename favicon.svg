@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Monogram: a rounded "b" with the mint full stop -->
-  <rect width="64" height="64" rx="16" fill="#140F3C"/>
-  <g fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
-    <path d="M19 14V50"/>
-    <circle cx="32" cy="37" r="13"/>
-  </g>
-  <circle cx="47" cy="15" r="5" fill="#3BE3B0"/>
+  <!-- Monogram: a yellow uppercase B on navy -->
+  <rect width="64" height="64" rx="16" fill="#091030"/>
+  <path fill="#FBCE49" fill-rule="evenodd" transform="translate(19.7 14) scale(0.6)" d="M0 0H26Q40 0 40 13V22Q40 30 33 31Q41 32 41 40V47Q41 60 27 60H0Z M12 12H27V24H12Z M12 36H28V48H12Z"/>
 </svg>
