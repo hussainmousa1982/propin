@@ -1,4 +1,4 @@
-/* Brix preview data. Every project, rate and figure here is a placeholder for review.
+/* Propin preview data. Every project, rate and figure here is a placeholder for review.
    Loaded as a plain script, so the site also works when index.html is opened directly. */
 window.BRIX_DATA = {
   config: {
@@ -131,7 +131,7 @@ window.BRIX_DATA = {
     {
       short: 'Borrower assessment',
       title: 'Borrower assessment',
-      owner: 'Brix credit team',
+      owner: 'Propin credit team',
       target: '5 to 10 working days',
       what: 'We check who the borrower is and whether the project can repay. Identity and source-of-funds checks come first. Then we review the borrower’s track record, the project plan, the budget, the exit plan and existing debts.',
       provides: ['ID and company documents', 'Track record and past projects', 'Project plan, budget and timeline', 'Exit or repayment plan'],
@@ -142,14 +142,14 @@ window.BRIX_DATA = {
       title: 'Valuation',
       owner: 'Independent registered valuer',
       target: 'About 10 working days',
-      what: 'A valuer chosen by Brix, not by the borrower, values the property and estimates a forced-sale value. The loan is capped at 80% of the lower of the valuation and the purchase price.',
+      what: 'A valuer chosen by Propin, not by the borrower, values the property and estimates a forced-sale value. The loan is capped at 80% of the lower of the valuation and the purchase price.',
       provides: ['Access to the property', 'Purchase contract or price', 'Plans and costs for any works'],
       sees: ['Valuer name and date', 'Market value and forced-sale estimate', 'Loan-to-value and buffer']
     },
     {
       short: 'Campaign launch',
       title: 'Campaign launch',
-      owner: 'Brix',
+      owner: 'Propin',
       target: '14 to 21 days open',
       what: 'The project is published with its rating, brochure and risks. Several projects can be open at once, and each lender chooses where to put their money. If a loan is not fully allocated by the deadline, the rule for that project is published before launch.',
       provides: ['Signed term sheet', 'Approved brochure'],
@@ -167,9 +167,9 @@ window.BRIX_DATA = {
     {
       short: 'Monthly repayment',
       title: 'Monthly repayment',
-      owner: 'Brix (servicing) and the borrower',
+      owner: 'Propin (servicing) and the borrower',
       target: 'Monthly, until the end of the term',
-      what: 'The borrower pays interest every month through Brix. Brix passes it on to lenders in proportion to their share and keeps the gap between the borrower rate and the lender return. The principal is repaid at the end of the term.',
+      what: 'The borrower pays interest every month through Propin. Propin passes it on to lenders in proportion to their share and keeps the gap between the borrower rate and the lender return. The principal is repaid at the end of the term.',
       provides: ['Monthly interest payment', 'Repayment at the end of the term'],
       sees: ['Each payment received', 'Monthly statement', 'Arrears and defaults for each project']
     }

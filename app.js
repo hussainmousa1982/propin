@@ -1,4 +1,4 @@
-/* Brix preview app. Plain browser JavaScript, no build step.
+/* Propin preview app. Plain browser JavaScript, no build step.
    Allocations, baskets and alert sign-ups are kept in this browser only. */
 (function () {
   'use strict';

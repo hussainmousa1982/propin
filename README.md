@@ -1,10 +1,10 @@
-# Brix
+# Propin
 
-Website for Brix, a property lending platform. Each project is one loan, funded by a group of lenders, with first-mortgage security held by a security foundation. Several projects are open at the same time, and each lender chooses where their money goes.
+Website for Propin, a property lending platform. Each project is one loan, funded by a group of lenders, with first-mortgage security held by a security foundation. Several projects are open at the same time, and each lender chooses where their money goes.
 
 **Status: preview.** All projects, rates and figures are sample data. No investment is open. Licensing and legal approvals come before any real offer.
 
-**Design:** the layout, palette and visual style follow two.inc (navy sections with blue glows, centred headlines, light-blue bands, pill buttons, white cards). The code, copy, diagrams and logo are Brix's own. No two.inc images, logos or text are used.
+**Design:** the layout, palette and visual style follow two.inc (navy sections with blue glows, centred headlines, light-blue bands, pill buttons, white cards). The code, copy, diagrams and logo are Propin's own. No two.inc images, logos or text are used.
 
 ## What is in the site
 

@@ -573,3 +573,21 @@ details p { margin: 0 0 18px; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition: none !important; animation: none !important; }
 }
+
+/* ---------- propin.nl wordmark, recreated from the supplied logo image */
+.wordmark {
+  position: relative; display: inline-block;
+  font-family: Outfit, "Inter Tight", system-ui, sans-serif;
+  font-size: 28px; font-weight: 700; letter-spacing: -0.025em; line-height: 1;
+  color: #fff; padding-left: .02em;
+}
+.wordmark span { color: inherit; }
+/* the small curved spur on the top-left of the "p" */
+.wordmark::before {
+  content: ""; position: absolute;
+  left: -0.05em; top: 0.255em;
+  width: 0.17em; height: 0.12em;
+  background: currentColor;
+  border-radius: 100% 0 0 0;
+}
+.foot-brand .wordmark { margin-bottom: 18px; }
